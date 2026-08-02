@@ -1,0 +1,193 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background Animation */
+body {
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0f172a, #172554);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main Container - Slightly Wider with Load Animation */
+#container {
+    background: #1e293b;
+    width: 100%;
+    max-width: 480px; /* Thora sa bara kar diya hai */
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid #334155;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Heading with Accent Line */
+#container h2 {
+    text-align: center;
+    color: #f1f5f9;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+#container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #ffca28; /* Firebase Yellow */
+    border-radius: 2px;
+}
+
+/* Form Layout */
+#form {
+    display: flex;
+    flex-direction: column;
+}
+
+#form br {
+    display: none; 
+}
+
+#form label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    margin-top: 12px;
+}
+
+#form label:first-child {
+    margin-top: 0;
+}
+
+/* Animated Inputs */
+#form input {
+    width: 100%;
+    padding: 11px 14px;
+    background-color: #0f172a;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #f8fafc;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#form input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+#form input::placeholder {
+    color: #64748b;
+}
+
+/* Buttons Grid */
+#buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Animated Buttons */
+#buttons button {
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #ffffff;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#buttons button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.1);
+}
+
+#buttons button:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+/* Custom Action Colors */
+#create {
+    background-color: #10b981;
+}
+#create:hover {
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+#read {
+    background-color: #06b6d4;
+}
+#read:hover {
+    box-shadow: 0 6px 16px rgba(6, 182, 212, 0.35);
+}
+
+#update {
+    background-color: #f59e0b;
+}
+#update:hover {
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+#delete {
+    background-color: #ef4444;
+}
+#delete:hover {
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+
+
+
+/* Responsive View */
+@media (max-width: 480px) {
+    #container {
+        padding: 20px;
+    }
+
+    #buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
